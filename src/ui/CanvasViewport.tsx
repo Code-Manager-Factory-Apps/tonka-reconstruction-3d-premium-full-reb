@@ -100,7 +100,7 @@ export function wrapGameSiteScene(
         },
       });
 
-      unsubTap = ctx.input.onTap((tap) => {
+      unsubTap = ctx.input.onPointerTap((tap) => {
         gameSite.handlePointerDown(tap.ndcX, tap.ndcY);
       });
 

@@ -1,4 +1,6 @@
-use std::{fs, path::PathBuf, process::Command};
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+use std::process::Command;
+use std::{fs, path::PathBuf};
 use tauri::{AppHandle, Manager};
 
 fn certificate_dir(app: &AppHandle) -> Result<PathBuf, String> {
@@ -45,7 +47,13 @@ pub async fn open_certificate_folder(app: AppHandle) -> Result<(), String> {
     let result = Command::new("explorer.exe").arg(&dir).spawn();
     #[cfg(target_os = "macos")]
     let result = Command::new("open").arg(&dir).spawn();
-    #[cfg(all(unix, not(target_os = "macos")))]
+    #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android"), not(target_os = "ios")))]
     let result = Command::new("xdg-open").arg(&dir).spawn();
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        let _ = dir;
+        return Err("Opening the certificate folder is only supported on desktop.".into());
+    }
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     result.map(|_| ()).map_err(|e| format!("Could not open certificate folder: {e}"))
 }

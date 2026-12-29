@@ -91,7 +91,6 @@ export class SoundEngine {
       case 'rock-thud': tone(82, 0.34, 'sine', 0.16, 32); noise(0.15, 0.05, 380); break;
       case 'fanfare': [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.46, 'triangle', 0.09, f, i * 0.15)); break;
       case 'click': tone(720, 0.055, 'sine', 0.045, 580); break;
-      case 'engine': case 'parade': break;
     }
   }
   startParade(): void {

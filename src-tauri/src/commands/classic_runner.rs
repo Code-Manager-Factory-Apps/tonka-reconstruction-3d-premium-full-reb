@@ -13,8 +13,18 @@ const MAX_DLL_BYTES: usize = 16 * 1024 * 1024;
 
 #[tauri::command]
 pub async fn pick_classic_folder() -> Result<Option<String>, String> {
-    let selected = rfd::AsyncFileDialog::new().set_title("Choose your original Tonka Construction folder").pick_folder().await;
-    Ok(selected.map(|file| file.path().to_string_lossy().into_owned()))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        let selected = rfd::AsyncFileDialog::new()
+            .set_title("Choose your original Tonka Construction folder")
+            .pick_folder()
+            .await;
+        Ok(selected.map(|file| file.path().to_string_lossy().into_owned()))
+    }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    {
+        Ok(None)
+    }
 }
 
 #[cfg(windows)]

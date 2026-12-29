@@ -5,6 +5,10 @@ description = "Tonka Reconstruction 3D premium fan remake"
 authors = ["Tonka Reconstruction 3D"]
 edition = "2021"
 
+[lib]
+name = "tonka_reconstruction_3d_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
@@ -15,6 +19,8 @@ serde_json = "1"
 thiserror = "2"
 base64 = "0.22"
 png = "0.17"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
 
 [target.'cfg(windows)'.dependencies]

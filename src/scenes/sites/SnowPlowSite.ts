@@ -13,7 +13,7 @@ export class SnowPlowSite implements GameSiteScene {
   setCamera(camera: THREE.Camera) { this.camera=camera; }
   private build() {
     const mountain = cube(14,.5,9,0x82939a); mountain.position.set(0,-.35,0); this.group.add(mountain);
-    const roadMat=material(0x48555c); const roadPoints=[[-5,-2.5],[-2,-2.5],[-2,0],[1,0],[1,2.4],[5,2.4]];
+    const roadPoints=[[-5,-2.5],[-2,-2.5],[-2,0],[1,0],[1,2.4],[5,2.4]];
     for(let i=0;i<roadPoints.length-1;i++){ const [x,z]=roadPoints[i], [nx,nz]=roadPoints[i+1]; const dx=nx-x,dz=nz-z; const seg=cube(Math.abs(dx)||.85,.13,Math.abs(dz)||.85,0x48555c); seg.position.set((x+nx)/2,.02,(z+nz)/2); if(dx&&dz) seg.scale.set(1,1,1); this.group.add(seg); }
     const snow=material(0xf0f6fa); const positions=[[-3.4,-2.5],[-.2,0],[2.5,2.4]];
     positions.forEach(([x,z],i)=>{const drift=cube(1.05,.72,1.15,0xe9f3f8); drift.position.set(x,.35,z); drift.userData.action="plow"; this.group.add(drift); this.drifts.push(drift); this.targets.push(drift); const marker=cube(.36,.22,.36,[0x45a8dd,0x45a8dd,0x45a8dd][i]); marker.position.set(x,.86,z); this.group.add(marker);});
