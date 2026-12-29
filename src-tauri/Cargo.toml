@@ -1,0 +1,25 @@
+[package]
+name = "tonka-reconstruction-3d"
+version = "0.1.0"
+description = "Tonka Reconstruction 3D premium fan remake"
+authors = ["Tonka Reconstruction 3D"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+base64 = "0.22"
+png = "0.17"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
