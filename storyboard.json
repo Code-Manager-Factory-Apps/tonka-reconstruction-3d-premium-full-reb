@@ -1,0 +1,27 @@
+{
+  "width": 544,
+  "height": 960,
+  "frames": 81,
+  "fps": 24,
+  "loop_crossfade": 0.4,
+  "clips": [
+    {
+      "id": "ch00",
+      "poster": "assets/posters/ch00.jpg",
+      "poster_prompt": "Original premium illustrated construction-site diorama, portrait 9:16. A friendly chunky orange utility truck in a green rolling worksite with a small crane and road, gentle morning sun, clean charming handcrafted low-poly 3D illustration, warm mid-century color palette, cinematic depth, no text, no logos, no recognizable branded vehicles, family-friendly, high detail.",
+      "negative_prompt": "logo, trademark, text, watermarks, cartoon flat vector, blurry, deformed wheels, brand marks",
+      "regenerate_poster": false,
+      "out": "assets/videos/ch00.mp4",
+      "motion_prompt": "Soft morning breeze moves a few grass tufts, tiny sunlit dust motes drift, the truck gently rocks once on its suspension, slow subtle camera push-in; keep the scene geometry stable and loop seamlessly."
+    },
+    {
+      "id": "ch01",
+      "poster": "assets/posters/ch01.jpg",
+      "poster_prompt": "Original premium illustrated town construction hub seen as a miniature 9:16 diorama, six distinct friendly work zones including garage, quarry, road, skyline crane, snowy mountain bend and gold mine. Chunky original utility vehicles, warm clean low-poly 3D, soft morning light, no words, no logos, no recognizable branded vehicles, family-friendly, detailed terrain.",
+      "negative_prompt": "logo, trademark, text, watermarks, flat vector, blurry, misshapen machinery, brand marks",
+      "regenerate_poster": false,
+      "out": "assets/videos/ch01.mp4",
+      "motion_prompt": "Small leaves and dust motes drift in a light breeze, crane hook makes a tiny slow sway, subtle clouds move across the sky, very slow camera push-in, stable objects and seamless looping."
+    }
+  ]
+}
